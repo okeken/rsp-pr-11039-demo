@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TableView wrap + page scrolling: PR 11039 demo</title>
+    <script>
+      // ?fix=off runs the published packages unchanged; otherwise the PR 11039 changes are active.
+      globalThis.__RSP_PR_11039__ = new URLSearchParams(location.search).get('fix') !== 'off';
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src.jsx"></script>
+  </body>
+</html>
