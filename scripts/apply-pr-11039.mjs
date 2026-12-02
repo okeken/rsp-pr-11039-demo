@@ -33,7 +33,7 @@ patch('layout/ListLayout.mjs', [
   ]
 ]);
 
-// TableLayout: column changes still invalidate everything.
+// TableLayout: column changes still invalidate everything, and the visible rect keeps its bottom edge.
 patch('layout/TableLayout.mjs', [
   [
     `this.columnWidths = invalidationContext.layoutOptions.columnWidths;
@@ -41,6 +41,14 @@ patch('layout/TableLayout.mjs', [
     `this.columnWidths = invalidationContext.layoutOptions.columnWidths;
                 invalidationContext.sizeChanged = true;
                 invalidationContext.widthChanged = true;`
+  ],
+  [
+    `rect.y = Math.floor(rect.y / rowHeight) * rowHeight;
+            rect.height = Math.ceil(rect.height / rowHeight) * rowHeight;`,
+    `let maxY = rect.maxY;
+            rect.y = Math.floor(rect.y / rowHeight) * rowHeight;
+            // Snapping y down must not pull the bottom edge above the requested rect.
+            rect.height = Math.ceil((${FIX} ? maxY - rect.y : rect.height) / rowHeight) * rowHeight;`
   ],
   [
     `} else if (invalidationContext.sizeChanged || this.columnsChanged(newCollection, this.lastCollection)) {`,
